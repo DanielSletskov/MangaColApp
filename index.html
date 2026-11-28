@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Book Collection</title>
+  <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body>
+  <header>
+    <h1>📚 My Book Collection</h1>
+    <p id="stats">Loading collection…</p>
+  </header>
+
+  <div class="controls">
+    <input id="search" type="search" placeholder="Search title or series…" />
+    <select id="sort">
+      <option value="series-num">Group by series, number ↑</option>
+      <option value="series-num-desc">Group by series, number ↓</option>
+      <option value="title">Title A–Z</option>
+    </select>
+    <button id="toggleManage" class="btn secondary">✏️ Manage books</button>
+  </div>
+  <p id="note" hidden></p>
+
+  <form id="bookForm" class="book-form" hidden>
+    <h3 id="formTitle">Add a book</h3>
+    <div class="form-row">
+      <label>Title <input id="fTitle" required maxlength="200" placeholder="The Hobbit" /></label>
+      <label>Series <input id="fSeries" maxlength="120" placeholder="Middle-earth (optional)" /></label>
+      <label>Number <input id="fNumber" type="number" min="0" step="1" placeholder="1" /></label>
+      <label>Image <input id="fImage" maxlength="500" placeholder="images/hobbit.jpg (optional)" /></label>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn primary">Save book</button>
+      <button type="button" id="cancelEdit" class="btn secondary" hidden>Cancel</button>
+    </div>
+    <p class="hint">Fields are saved to your browser only. When done, click “Export books.json” and commit the file to GitHub to publish.</p>
+  </form>
+
+  <div class="manage-bar" id="manageBar" hidden>
+    <button id="exportBtn" class="btn primary">⬇️ Export books.json</button>
+    <button id="discardBtn" class="btn danger">Discard local changes</button>
+  </div>
+
+  <main id="app"><p class="empty">Loading…</p></main>
+
+  <script src="scripts/script.js"></script>
+</body>
+</html>
