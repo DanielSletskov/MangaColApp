@@ -6,7 +6,7 @@
 // ]
 // "series" and "image" are optional; "image" is a path relative to the repo
 // root (e.g. "images/hobbit.jpg") or a full https:// URL.
-const JSON_URL = "../books.json";
+const JSON_URL = "books.json";
 
 // Edits made in the browser are stored here so they survive reloads
 // until you export books.json and commit it to GitHub.
